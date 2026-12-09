@@ -24,3 +24,5 @@ NeedsCompilation: no
 Packaged: 2026-12-08 15:35:58 UTC; root
 Author: Guillermo Magnou [aut, cre]
 Maintainer: Guillermo Magnou <guillemagnou@gmail>
+URL: https://github.com/guillemagnou/BDIort
+BugReports: https://github.com/guillemagnou/BDIort/issues
