@@ -17,6 +17,13 @@
 library(BDIort)
 library(quantmod)
 
+# the dashboard at the end needs these packages (they are only suggested by BDIort)
+pkgs = c('shiny', 'bslib', 'DT', 'plotly')
+missing.pkgs = pkgs[!sapply(pkgs, requireNamespace, quietly = TRUE)]
+if (length(missing.pkgs) > 0) {
+  stop("this demo needs: install.packages(c(", paste0("'", missing.pkgs, "'", collapse = ", "), "))")
+}
+
 if (!requireNamespace('ranger', quietly = TRUE)) {
   stop("this demo needs the 'ranger' package: install.packages('ranger')")
 }

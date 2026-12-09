@@ -47,13 +47,8 @@
 #' }
 #' @export
 dashboard_bkt <- function(strategy, benchmark = NULL, description = "", lang = "en", ...) {
-  pk <- c("shiny", "bslib", "DT", "plotly")
-  falta <- pk[!vapply(pk, requireNamespace, logical(1), quietly = TRUE)]
-  if (length(falta))
-    stop("dashboard_bkt() needs the packages: ", paste(falta, collapse = ", "),
-         ". Install them with install.packages(c(",
-         paste0('"', falta, '"', collapse = ", "), "))", call. = FALSE)
   lang <- match.arg(lang, c("en", "es"))
+  check_dashboard_pkgs("dashboard_bkt", lang)
   if (is.character(strategy)) {
     d <- read_dashboard_bkt(strategy)
   } else {
@@ -63,6 +58,23 @@ dashboard_bkt <- function(strategy, benchmark = NULL, description = "", lang = "
   }
   shiny::runApp(app_bkt(d, lang = lang), ...)
   invisible(NULL)
+}
+
+# Stops with a clear message (in the dashboard language) when a suggested
+# package needed by the dashboards is not installed.
+check_dashboard_pkgs <- function(fun, lang = "en") {
+  pk <- c("shiny", "bslib", "DT", "plotly")
+  falta <- pk[!vapply(pk, requireNamespace, logical(1), quietly = TRUE)]
+  if (!length(falta)) return(invisible(TRUE))
+  inst <- paste0("install.packages(c(", paste0('"', falta, '"', collapse = ", "), "))")
+  msg <- if (identical(lang, "es")) {
+    paste0(fun, "() necesita estos paquetes que no est\u00e1n instalados: ",
+           paste(falta, collapse = ", "), ".\nInstalalos con:\n  ", inst)
+  } else {
+    paste0(fun, "() needs these packages, which are not installed: ",
+           paste(falta, collapse = ", "), ".\nInstall them with:\n  ", inst)
+  }
+  stop(msg, call. = FALSE)
 }
 
 #' @rdname dashboard_bkt

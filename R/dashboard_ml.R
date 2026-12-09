@@ -63,13 +63,8 @@
 dashboard_ml <- function(x, pred.train = NULL, pred.test = NULL, model = "", threshold = 0,
                          initEq = 10000, interest = 0, transaction.fee = 0, advisory.fee = 0,
                          max.position = NULL, lang = "en", ...) {
-  pk <- c("shiny", "bslib", "DT", "plotly")
-  falta <- pk[!vapply(pk, requireNamespace, logical(1), quietly = TRUE)]
-  if (length(falta))
-    stop("dashboard_ml() needs the packages: ", paste(falta, collapse = ", "),
-         ". Install them with install.packages(c(",
-         paste0('"', falta, '"', collapse = ", "), "))", call. = FALSE)
   lang <- match.arg(lang, c("en", "es"))
+  check_dashboard_pkgs("dashboard_ml", lang)
   if (is.character(x)) {
     d <- readRDS(x)
     if (!is.list(d) || is.null(d$ml)) stop("use save_dashboard_ml() to create the file", call. = FALSE)
