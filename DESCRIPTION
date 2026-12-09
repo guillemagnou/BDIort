@@ -1,0 +1,26 @@
+Package: BDIort
+Type: Package
+Title: Trading Strategies, Backtesting and Machine Learning for
+        Teaching
+Version: 0.1.0
+Authors@R: 
+    person(given = "Guillermo", family = "Magnou",
+           role = c("aut", "cre"),
+           email = "guillemagnou@gmail.com")
+Description: Tools for teaching quantitative investment. Computes technical
+    indicators using 'TTR', turns them into trading signals and long, short
+    or neutral positions, and backtests single assets and portfolios with
+    commissions as a percentage of the traded amount, interest on cash and
+    advisory fees. Reports trades, performance, drawdowns and relative
+    performance, and builds training and test datasets to fit machine
+    learning models whose predictions can be backtested with the same tools.
+License: GPL (>= 2)
+Encoding: UTF-8
+LazyData: true
+Depends: R (>= 4.1.0)
+Suggests: ranger, shiny, bslib, DT, plotly
+Imports: methods, graphics, stats, utils, xts, zoo, quantmod, TTR
+NeedsCompilation: no
+Packaged: 2026-12-08 15:35:58 UTC; root
+Author: Guillermo Magnou [aut, cre]
+Maintainer: Guillermo Magnou <guillemagnou@gmail>
