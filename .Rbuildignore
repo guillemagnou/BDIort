@@ -1,3 +1,7 @@
 ^.*\.Rproj$
 ^\.Rproj\.user$
 ^BDIort\.Rproj$
+^\.github$
+^images$
+^README\.md$
+^CRAN-SUBMISSION$

@@ -6,7 +6,8 @@ Version: 0.1.0
 Authors@R: 
     person(given = "Guillermo", family = "Magnou",
            role = c("aut", "cre"),
-           email = "guillemagnou@gmail.com")
+           email = "guillemagnou@gmail.com",
+           comment = c(ORCID = "0009-0004-2507-7781"))
 Description: Tools for teaching quantitative investment. Computes technical
     indicators using 'TTR', turns them into trading signals and long, short
     or neutral positions, and backtests single assets and portfolios with
@@ -20,9 +21,5 @@ LazyData: true
 Depends: R (>= 4.1.0)
 Suggests: ranger, shiny, bslib, DT, plotly
 Imports: methods, graphics, stats, utils, xts, zoo, quantmod, TTR
-NeedsCompilation: no
-Packaged: 2026-12-08 15:35:58 UTC; root
-Author: Guillermo Magnou [aut, cre]
-Maintainer: Guillermo Magnou <guillemagnou@gmail>
 URL: https://github.com/guillemagnou/BDIort
 BugReports: https://github.com/guillemagnou/BDIort/issues
